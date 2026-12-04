@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한국 100대 명산 탐험 — 산림청 공식 목록 · 고도 기상 · 완등 기록</title>
+  <meta
+    name="description"
+    content="산림청 선정 100대 명산 전체를 탐색하고, 위키미디어 공용 실사 사진, 고도·기상 시뮬레이터, 대표 코스 및 완등 기록을 오프라인에서도 확인하세요."
+  />
+
+  <!-- 허용된 외부 웹폰트 CSS (오프라인 시 시스템 폰트로 안전 폴백) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+  <!-- Lucide 스타일 인라인 SVG 아이콘 스프라이트 -->
+  <svg aria-hidden="true" class="svg-sprite" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="icon-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6 9 17l-5-5"/>
+      </symbol>
+      <symbol id="icon-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+      </symbol>
+      <symbol id="icon-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+      </symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>
+      </symbol>
+      <symbol id="icon-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+      </symbol>
+      <symbol id="icon-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>
+      </symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+      </symbol>
+      <symbol id="icon-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+      </symbol>
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 9 6 6 6-6"/>
+      </symbol>
+      <symbol id="icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m15 18-6-6 6-6"/>
+      </symbol>
+      <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m9 18 6-6-6-6"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 고정 글래스모피즘 네비게이션 바 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link">
+        <svg class="icon brand-icon" aria-hidden="true"><use href="#icon-mountain"></use></svg>
+        <span class="brand-name">한국 100대 명산</span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="주요 섹션 이동">
+        <a href="#explore" class="nav-link">100대 명산</a>
+        <a href="#trail-log" class="nav-link">완등 기록</a>
+        <a href="#weather" class="nav-link">고도·기상</a>
+        <a href="#gallery" class="nav-link">갤러리</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="btn-theme-toggle"
+          class="theme-toggle-btn"
+          aria-pressed="false"
+          aria-label="다크 모드로 전환"
+        >
+          <svg class="icon icon-sm icon-sun-show" aria-hidden="true"><use href="#icon-sun"></use></svg>
+          <svg class="icon icon-sm icon-moon-show" aria-hidden="true"><use href="#icon-moon"></use></svg>
+          <span class="theme-label">다크</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-nav-toggle"
+          class="nav-toggle-btn"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="메뉴 열기"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero 섹션: 5레이어 SVG 능선 + 패럴랙스 + 실시간 글래스 기상 위젯 -->
+    <section id="top" class="hero-section">
+      <div class="hero-bg" id="hero-ridges-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">산림청 공식 100대 명산 · 로컬 오프라인 지원</span>
+          <h1 class="hero-title">한국 100대 명산 탐험</h1>
+          <p class="hero-subtitle">
+            산림청 100대 명산 전체 목록과 위키미디어 공용 사진, 고도별 기상 시뮬레이션,
+            대표 코스 프로필과 나만의 완등 기록을 한곳에서 탐색하세요.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#explore" class="btn-primary">코스 탐색하기</a>
+            <a href="#weather" class="btn-hero-secondary">고도·기상 시뮬레이터</a>
+          </div>
+        </div>
+
+        <aside class="hero-glass-widget" aria-label="대표 명산 실시간 기상 요약">
+          <div id="hero-widget-root"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 완등 기록 요약 + 100대 명산 탐색 -->
+    <section id="explore" class="section">
+      <div class="container">
+        <div id="trail-log" class="trail-log-anchor">
+          <div id="trail-log-root"></div>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">EXPLORE 100 MOUNTAINS</span>
+            <h2 class="section-title">산림청 100대 명산 탐색</h2>
+            <p class="section-desc">
+              지역·고도·난이도·테마·완등 여부로 필터링하고 카드를 눌러 상세 정보와 준비물 체크리스트를 확인하세요.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="search" aria-label="100대 명산 검색 및 필터">
+          <div class="filter-search-wrap">
+            <label for="filter-query" class="sr-only">산 이름 또는 소재지 검색</label>
+            <svg class="icon icon-sm search-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+            <input
+              type="search"
+              id="filter-query"
+              class="input-control search-input"
+              placeholder="산 이름·지역 검색 (예: 설악산, 강원)"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="filter-selects">
+            <div class="filter-field">
+              <label for="filter-region" class="filter-label">지역 (시·도)</label>
+              <select id="filter-region" class="select-control">
+                <option value="전체">전체 시·도</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-elev" class="filter-label">높이 구간</label>
+              <select id="filter-elev" class="select-control">
+                <option value="전체">전체 높이</option>
+                <option value="1500+">1,500 m 이상</option>
+                <option value="1000-1499">1,000 ~ 1,499 m</option>
+                <option value="500-999">500 ~ 999 m</option>
+                <option value="<500">500 m 미만</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-difficulty" class="filter-label">난이도</label>
+              <select id="filter-difficulty" class="select-control">
+                <option value="전체">전체 난이도</option>
+                <option value="초급">초급</option>
+                <option value="중급">중급</option>
+                <option value="상급">상급</option>
+                <option value="코스 정보 없음">코스 정보 없음</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-theme" class="filter-label">테마</label>
+              <select id="filter-theme" class="select-control">
+                <option value="전체">전체 테마</option>
+                <option value="일출 명소">일출 명소</option>
+                <option value="암릉 산행">암릉 산행</option>
+                <option value="설산·상고대">설산·상고대</option>
+                <option value="단풍">단풍</option>
+                <option value="계곡">계곡</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-completed" class="filter-label">완등 여부</label>
+              <select id="filter-completed" class="select-control">
+                <option value="전체">전체</option>
+                <option value="완등">완등</option>
+                <option value="미완등">미완등</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-sort" class="filter-label">정렬</label>
+              <select id="filter-sort" class="select-control">
+                <option value="elev-desc">높이 높은 순</option>
+                <option value="elev-asc">높이 낮은 순</option>
+                <option value="name-asc">이름순 (가나다)</option>
+                <option value="region-asc">지역순</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <p id="result-count" class="result-count mono" aria-live="polite">100곳 중 100곳</p>
+          <button type="button" id="btn-filter-reset" class="btn-text">필터 초기화</button>
+        </div>
+
+        <div id="mountain-grid-root"></div>
+      </div>
+    </section>
+
+    <!-- 고도·기상 시뮬레이터 & 계절별 안전 수칙 -->
+    <section id="weather" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">ALTITUDE &amp; WEATHER</span>
+            <h2 class="section-title">고도·기상 대시보드</h2>
+            <p class="section-desc">
+              출발지 기온과 고도 차이에 따른 정상부 예상 기온과 JAG/TI 체감온도를 미리 계산해 보세요.
+            </p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-controls-col">
+            <div class="sim-presets-block">
+              <span class="field-label">대표 명산 프리셋</span>
+              <div id="sim-presets-root" class="sim-presets"></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="sim-start-elev">출발 고도 (h₀)</label>
+                <output id="sim-start-elev-val" class="mono">420 m</output>
+              </div>
+              <input type="range" id="sim-start-elev" min="0" max="1500" step="10" value="420" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="sim-start-temp">출발지 기온 (T₀)</label>
+                <output id="sim-start-temp-val" class="mono">12.0 °C</output>
+              </div>
+              <input type="range" id="sim-start-temp" min="-20" max="35" step="0.5" value="12" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="sim-target-elev">목표 고도 (h)</label>
+                <output id="sim-target-elev-val" class="mono">1,708 m</output>
+              </div>
+              <input type="range" id="sim-target-elev" min="0" max="2000" step="10" value="1708" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="sim-wind">풍속 (V)</label>
+                <output id="sim-wind-val" class="mono">6.0 m/s</output>
+              </div>
+              <input type="range" id="sim-wind" min="0" max="20" step="0.5" value="6" />
+            </div>
+
+            <div class="slider-group">
+              <label for="sim-lapse" class="field-label">기온 감률 (Γ)</label>
+              <select id="sim-lapse" class="select-control"></select>
+            </div>
+          </div>
+
+          <div class="sim-output-col" id="sim-output-root"></div>
+        </div>
+
+        <div id="seasons-guide" class="seasons-block">
+          <h3 class="sub-section-title">계절별 안전 수칙 및 필수 장비</h3>
+          <div id="seasons-accordion-root" class="seasons-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid 갤러리 -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">GALLERY</span>
+            <h2 class="section-title">100대 명산 풍경 갤러리</h2>
+            <p class="section-desc">
+              위키미디어 공용 자유 라이선스 사진으로 모은 사계절 대표 명산입니다. 사진을 클릭해 라이트박스로 크게 감상하세요.
+            </p>
+          </div>
+        </div>
+
+        <div id="gallery-grid-root" class="bento-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터: 참고용 고지, 긴급 연락, 공식 링크, 전체 이미지 크레딧 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h2 class="footer-title">한국 100대 명산 탐험</h2>
+          <p class="footer-notice">
+            본 서비스의 코스 거리·시간·출발 고도·기상 시뮬레이션 값은 산행 계획 참고용 개략 정보입니다.
+            실제 산행 전 반드시 기상 특보와 탐방로 개방·예약 여부를 확인하세요.
+          </p>
+          <div class="emergency-box">
+            <strong>긴급 산악 구조 연락처</strong>
+            <p>
+              위급 상황 시 <strong class="mono">119</strong>에 신고하고, 주변 등산로 이정표의
+              <strong>국가지점번호</strong>(한글 2자 + 숫자 8자리)를 알려주면 신속한 위치 파악이 가능합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">공식 출처 및 참고 링크</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="https://www.forest.go.kr/kfsweb/kfi/kfs/foreston/main/contents/FmmntSrch/selectFmmntSrchList.do?mn=AR02_02_05_01" target="_blank" rel="noopener noreferrer">
+                산림청 100대 명산 공식 페이지
+              </a>
+            </li>
+            <li>
+              <a href="https://www.knps.or.kr" target="_blank" rel="noopener noreferrer">
+                국립공원공단 (탐방로·예약 안내)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.weather.go.kr" target="_blank" rel="noopener noreferrer">
+                기상청 날씨누리
+              </a>
+            </li>
+            <li>
+              <a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer">
+                Open-Meteo Weather API
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-license-bar">
+        <p class="footer-license-note">
+          사진: 위키미디어 공용 기여자, 각 사진의 라이선스를 따름 (총 <span id="footer-credits-count" class="mono">0건</span>)
+        </p>
+        <details class="credits-details">
+          <summary class="credits-summary">전체 사진 크레딧 및 라이선스 목록 펼치기</summary>
+          <div class="credits-table-wrap">
+            <table class="credits-table">
+              <thead>
+                <tr>
+                  <th scope="col">산 이름</th>
+                  <th scope="col">저작자</th>
+                  <th scope="col">라이선스</th>
+                  <th scope="col">원본 파일</th>
+                </tr>
+              </thead>
+              <tbody id="footer-credits-tbody"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 산 상세 우측 드로어 (<dialog>) -->
+  <dialog id="mountain-drawer" class="drawer-dialog" aria-labelledby="drawer-title">
+    <div id="drawer-content" class="drawer-inner"></div>
+  </dialog>
+
+  <!-- 갤러리 라이트박스 (<dialog>) -->
+  <dialog id="lightbox-dialog" class="lightbox-dialog" aria-label="명산 사진 라이트박스">
+    <div id="lightbox-content" class="lightbox-inner"></div>
+  </dialog>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
